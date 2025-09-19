@@ -1,5 +1,5 @@
-create schema db_cidade_das_carnes;
-use db_cidade_das_carnes;
+create schema db_farmacia_bem_estar;
+use db_farmacia_bem_estar;
 
 /*
 Criação de tabelas
@@ -22,46 +22,46 @@ foreign key (categoriaid) references tb_categorias(id)
 Inserções de Categorias
 */
 INSERT INTO tb_categorias (secao, descricao)
-VALUES ('Bovinos', 'Cortes de carne bovina, como picanha, alcatra e costela.');
+VALUES ('Medicamentos', 'Produtos para fins terapêuticos e curativos, incluindo medicamentos de venda livre e controlada.');
 
 INSERT INTO tb_categorias (secao, descricao)
-VALUES ('Suínos', 'Cortes de carne suína, como costelinha e bisteca.');
+VALUES ('Beleza e Higiene', 'Itens de cuidados pessoais, cosméticos, maquiagem e produtos para o cabelo.');
 
 INSERT INTO tb_categorias (secao, descricao)
-VALUES ('Aves', 'Carnes de frango, pato e outras aves.');
+VALUES ('Vitaminas e Suplementos', 'Suplementos alimentares, vitaminas, minerais e outros produtos para nutrição e bem-estar.');
 
 INSERT INTO tb_categorias (secao, descricao)
-VALUES ('Embutidos', 'Produtos processados como linguiças, salsichas e salames.');
+VALUES ('Primeiros Socorros', 'Produtos e equipamentos para atendimento de emergências, como curativos, antissépticos e bandagens.');
 
 INSERT INTO tb_categorias (secao, descricao)
-VALUES ('Defumados', 'Carnes defumadas para realçar o sabor, como bacon.');
+VALUES ('Infantil', 'Produtos para bebês e crianças, como fraldas, fórmulas, cuidados com a pele e outros itens relacionados.');
 
 /*
 Inserções de produtos
 */
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Picanha', 75.50, 50, 1);
+VALUES ('Paracetamol 500mg', 12.50, 150, 1);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Alcatra', 60.00, 40, 1);
+VALUES ('Ibuprofeno 400mg', 18.90, 80, 1);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Costela Suína', 45.90, 35, 2);
+VALUES ('Creme Hidratante Facial', 45.00, 50, 2);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Bisteca de Porco', 38.00, 30, 2);
+VALUES ('Shampoo para Cabelos Oleosos', 25.75, 120, 2);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Peito de Frango', 25.00, 80, 3);
+VALUES ('Vitamina C ', 29.90, 75, 3);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Coxa e Sobrecoxa', 22.50, 60, 3);
+VALUES ('Caixa de Curativos com 50', 8.50, 200, 4);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Linguiça de Frango', 28.90, 70, 4);
+VALUES ('Fralda Descartável (pacote G)', 55.00, 90, 5);
 
 INSERT INTO tb_produtos(nome, preco, quantidade, categoriaid)
-VALUES ('Bacon Fatiado', 35.00, 25, 5);
+VALUES ('Pomada para Assadura', 22.00, 65, 5);
 
 /*
 SELECT que retorne todes os produtos cujo valor seja maior do que R$ 50,00.
@@ -99,5 +99,5 @@ inner join tb_categorias
 select * from tb_produtos 
 inner join tb_categorias
 	on tb_produtos.categoriaid = tb_categorias.id
-where secao = 'Aves';
+where secao = 'Beleza e Higiene';
 
